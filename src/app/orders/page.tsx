@@ -22,7 +22,8 @@ function badgeClass(status: string) {
   const s = status.toLowerCase();
   if (s === "pending") return "badge badge-pending";
   if (s === "ready") return "badge badge-ready";
-  if (s === "picked_up" || s === "collected" || s === "completed") return "badge badge-collected";
+  if (s === "picked_up" || s === "collected" || s === "completed")
+    return "badge badge-collected";
   if (s === "cancelled" || s === "canceled") return "badge badge-cancelled";
   return "badge";
 }
@@ -40,7 +41,9 @@ export default async function OrdersPage() {
       <div style={{ marginBottom: "1.75rem" }}>
         <h1 style={{ fontSize: "2rem", margin: "0 0 0.4rem" }}>Your orders</h1>
         <p style={{ color: "var(--muted)", margin: 0, fontSize: "0.95rem" }}>
-          Signed in as <strong style={{ color: "var(--text)" }}>{session.user.email}</strong>.
+          Signed in as{" "}
+          <strong style={{ color: "var(--text)" }}>{session.user.email}</strong>
+          .
         </p>
       </div>
 
@@ -56,10 +59,20 @@ export default async function OrdersPage() {
             🍽
           </div>
           <h3 style={{ margin: "0 0 0.4rem" }}>No orders yet</h3>
-          <p style={{ color: "var(--muted)", margin: "0 0 1rem", fontSize: "0.9rem" }}>
+          <p
+            style={{
+              color: "var(--muted)",
+              margin: "0 0 1rem",
+              fontSize: "0.9rem",
+            }}
+          >
             Browse the menu and place your first pre-order.
           </p>
-          <a href="/menu" className="btn btn-primary" style={{ textDecoration: "none" }}>
+          <a
+            href="/menu"
+            className="btn btn-primary"
+            style={{ textDecoration: "none" }}
+          >
             Browse menu
           </a>
         </div>
@@ -67,7 +80,11 @@ export default async function OrdersPage() {
 
       <div style={{ display: "grid", gap: "1rem" }}>
         {orders.map((order) => (
-          <article key={order.id} className="card" style={{ padding: "1.1rem 1.25rem" }}>
+          <article
+            key={order.id}
+            className="card"
+            style={{ padding: "1.1rem 1.25rem" }}
+          >
             <header
               style={{
                 display: "flex",
@@ -80,29 +97,76 @@ export default async function OrdersPage() {
               }}
             >
               <div>
-                <div style={{ fontSize: "0.75rem", color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                <div
+                  style={{
+                    fontSize: "0.75rem",
+                    color: "var(--muted)",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.05em",
+                  }}
+                >
                   Order
                 </div>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginTop: 2 }}>
-                  <strong style={{ fontSize: "1.05rem", fontVariantNumeric: "tabular-nums" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.6rem",
+                    marginTop: 2,
+                  }}
+                >
+                  <strong
+                    style={{
+                      fontSize: "1.05rem",
+                      fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
                     #{order.id.slice(-6).toUpperCase()}
                   </strong>
-                  <span className={badgeClass(order.status)}>{order.status}</span>
+                  <span className={badgeClass(order.status)}>
+                    {order.status}
+                  </span>
                 </div>
-                <div style={{ fontSize: "0.8rem", color: "var(--muted)", marginTop: 3 }}>
+                <div
+                  style={{
+                    fontSize: "0.8rem",
+                    color: "var(--muted)",
+                    marginTop: 3,
+                  }}
+                >
                   {formatDate(order.createdAt)}
                 </div>
               </div>
               <div style={{ textAlign: "right" }}>
-                <div style={{ fontSize: "0.75rem", color: "var(--muted)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+                <div
+                  style={{
+                    fontSize: "0.75rem",
+                    color: "var(--muted)",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.05em",
+                  }}
+                >
                   Total
                 </div>
-                <strong style={{ fontSize: "1.15rem", fontVariantNumeric: "tabular-nums" }}>
+                <strong
+                  style={{
+                    fontSize: "1.15rem",
+                    fontVariantNumeric: "tabular-nums",
+                  }}
+                >
                   {formatPrice(order.totalCents)}
                 </strong>
               </div>
             </header>
-            <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: "0.35rem" }}>
+            <ul
+              style={{
+                margin: 0,
+                padding: 0,
+                listStyle: "none",
+                display: "grid",
+                gap: "0.35rem",
+              }}
+            >
               {order.items.map((it) => (
                 <li
                   key={it.id}
@@ -113,12 +177,23 @@ export default async function OrdersPage() {
                   }}
                 >
                   <span>
-                    <span style={{ color: "var(--muted)", fontVariantNumeric: "tabular-nums", marginRight: "0.5rem" }}>
+                    <span
+                      style={{
+                        color: "var(--muted)",
+                        fontVariantNumeric: "tabular-nums",
+                        marginRight: "0.5rem",
+                      }}
+                    >
                       {it.quantity}×
                     </span>
                     {it.menuItem.name}
                   </span>
-                  <span style={{ color: "var(--muted)", fontVariantNumeric: "tabular-nums" }}>
+                  <span
+                    style={{
+                      color: "var(--muted)",
+                      fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
                     {formatPrice(it.unitPriceCents * it.quantity)}
                   </span>
                 </li>
@@ -135,7 +210,8 @@ export default async function OrdersPage() {
                   borderTop: "1px solid var(--border)",
                 }}
               >
-                <strong style={{ color: "var(--text)" }}>Notes:</strong> {order.notes}
+                <strong style={{ color: "var(--text)" }}>Notes:</strong>{" "}
+                {order.notes}
               </p>
             )}
           </article>

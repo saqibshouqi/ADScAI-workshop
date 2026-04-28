@@ -14,12 +14,18 @@ export function NavAuth() {
   const { data: session, isPending } = useSession();
 
   if (isPending) {
-    return <span style={{ fontSize: "0.85rem", color: "var(--muted)" }}>…</span>;
+    return (
+      <span style={{ fontSize: "0.85rem", color: "var(--muted)" }}>…</span>
+    );
   }
 
   if (!session?.user) {
     return (
-      <a href="/login" className="btn btn-primary" style={{ textDecoration: "none" }}>
+      <a
+        href="/login"
+        className="btn btn-primary"
+        style={{ textDecoration: "none" }}
+      >
         Sign in
       </a>
     );
@@ -57,7 +63,16 @@ export function NavAuth() {
         >
           {initials(label)}
         </span>
-        <span style={{ fontSize: "0.85rem", fontWeight: 500, maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+        <span
+          style={{
+            fontSize: "0.85rem",
+            fontWeight: 500,
+            maxWidth: 160,
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+          }}
+        >
           {label}
         </span>
       </div>

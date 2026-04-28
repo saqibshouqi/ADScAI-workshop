@@ -12,9 +12,14 @@ export function NavLinks() {
   return (
     <nav style={{ display: "flex", gap: "0.25rem" }}>
       {links.map((l) => {
-        const active = pathname === l.href || pathname?.startsWith(l.href + "/");
+        const active =
+          pathname === l.href || pathname?.startsWith(l.href + "/");
         return (
-          <a key={l.href} href={l.href} className={`nav-link${active ? " active" : ""}`}>
+          <a
+            key={l.href}
+            href={l.href}
+            className={`nav-link${active ? " active" : ""}`}
+          >
             {l.label}
           </a>
         );

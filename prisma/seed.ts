@@ -4,22 +4,90 @@ import { auth } from "../src/lib/auth";
 const prisma = new PrismaClient();
 
 const MENU_SEED = [
-  { name: "Chicken Biryani", description: "Slow-cooked basmati with chicken and saffron", priceCents: 350, category: "main", available: true },
-  { name: "Paneer Butter Masala", description: "Cottage cheese in a tomato-cream gravy", priceCents: 320, category: "main", available: true },
-  { name: "Veg Thali", description: "Daily vegetarian platter with dal, sabzi, rice, roti", priceCents: 280, category: "main", available: true },
-  { name: "Fish Curry & Rice", description: "House fish curry with steamed rice", priceCents: 360, category: "main", available: false },
-  { name: "Masala Dosa", description: "Crispy rice crepe with potato filling", priceCents: 200, category: "main", available: true },
-  { name: "Masala Chai", description: "Spiced milk tea", priceCents: 50, category: "drink", available: true },
-  { name: "Filter Coffee", description: "South-Indian filter coffee", priceCents: 60, category: "drink", available: true },
-  { name: "Fresh Lime Soda", description: "Sweet or salted", priceCents: 80, category: "drink", available: true },
-  { name: "Samosa", description: "Two pieces, mint chutney", priceCents: 90, category: "snack", available: true },
-  { name: "Banana Chips", description: "Kerala style, lightly salted", priceCents: 70, category: "snack", available: true },
+  {
+    name: "Chicken Biryani",
+    description: "Slow-cooked basmati with chicken and saffron",
+    priceCents: 350,
+    category: "main",
+    available: true,
+  },
+  {
+    name: "Paneer Butter Masala",
+    description: "Cottage cheese in a tomato-cream gravy",
+    priceCents: 320,
+    category: "main",
+    available: true,
+  },
+  {
+    name: "Veg Thali",
+    description: "Daily vegetarian platter with dal, sabzi, rice, roti",
+    priceCents: 280,
+    category: "main",
+    available: true,
+  },
+  {
+    name: "Fish Curry & Rice",
+    description: "House fish curry with steamed rice",
+    priceCents: 360,
+    category: "main",
+    available: false,
+  },
+  {
+    name: "Masala Dosa",
+    description: "Crispy rice crepe with potato filling",
+    priceCents: 200,
+    category: "main",
+    available: true,
+  },
+  {
+    name: "Masala Chai",
+    description: "Spiced milk tea",
+    priceCents: 50,
+    category: "drink",
+    available: true,
+  },
+  {
+    name: "Filter Coffee",
+    description: "South-Indian filter coffee",
+    priceCents: 60,
+    category: "drink",
+    available: true,
+  },
+  {
+    name: "Fresh Lime Soda",
+    description: "Sweet or salted",
+    priceCents: 80,
+    category: "drink",
+    available: true,
+  },
+  {
+    name: "Samosa",
+    description: "Two pieces, mint chutney",
+    priceCents: 90,
+    category: "snack",
+    available: true,
+  },
+  {
+    name: "Banana Chips",
+    description: "Kerala style, lightly salted",
+    priceCents: 70,
+    category: "snack",
+    available: true,
+  },
 ];
 
 const USERS_SEED = [
-  { name: "Asha Patel",   email: "asha@example.com",   password: "asha-password-1" },
-  { name: "Ravi Kumar",   email: "ravi@example.com",   password: "ravi-password-1" },
-  { name: "Maya Iyer",    email: "maya@example.com",   password: "maya-password-1" },
+  {
+    name: "Asha Patel",
+    email: "asha@example.com",
+    password: "asha-password-1",
+  },
+  {
+    name: "Ravi Kumar",
+    email: "ravi@example.com",
+    password: "ravi-password-1",
+  },
+  { name: "Maya Iyer", email: "maya@example.com", password: "maya-password-1" },
 ];
 
 async function ensureUser(u: (typeof USERS_SEED)[number]) {
@@ -66,7 +134,11 @@ async function main() {
       notes: "less spicy please",
       items: {
         create: [
-          { menuItemId: biryani.id, quantity: 1, unitPriceCents: biryani.priceCents },
+          {
+            menuItemId: biryani.id,
+            quantity: 1,
+            unitPriceCents: biryani.priceCents,
+          },
           { menuItemId: chai.id, quantity: 1, unitPriceCents: chai.priceCents },
         ],
       },
@@ -81,7 +153,11 @@ async function main() {
       items: {
         create: [
           { menuItemId: dosa.id, quantity: 1, unitPriceCents: dosa.priceCents },
-          { menuItemId: samosa.id, quantity: 2, unitPriceCents: samosa.priceCents },
+          {
+            menuItemId: samosa.id,
+            quantity: 2,
+            unitPriceCents: samosa.priceCents,
+          },
         ],
       },
     },

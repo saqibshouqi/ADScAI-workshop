@@ -42,7 +42,10 @@ export function MenuClient({ items }: { items: MenuItem[] }) {
   }, [items]);
 
   const totalCents = useMemo(() => {
-    return items.reduce((sum, item) => sum + (cart[item.id] ?? 0) * item.priceCents, 0);
+    return items.reduce(
+      (sum, item) => sum + (cart[item.id] ?? 0) * item.priceCents,
+      0,
+    );
   }, [items, cart]);
 
   const totalCount = Object.values(cart).reduce((a, b) => a + b, 0);
@@ -116,7 +119,11 @@ export function MenuClient({ items }: { items: MenuItem[] }) {
           <span>
             <strong>Order placed.</strong> We'll have it ready shortly.
           </span>
-          <a href="/orders" className="btn btn-secondary" style={{ padding: "0.35rem 0.75rem", fontSize: "0.8rem" }}>
+          <a
+            href="/orders"
+            className="btn btn-secondary"
+            style={{ padding: "0.35rem 0.75rem", fontSize: "0.8rem" }}
+          >
             View orders
           </a>
         </div>
@@ -140,7 +147,14 @@ export function MenuClient({ items }: { items: MenuItem[] }) {
 
       {Object.entries(byCategory).map(([category, list]) => (
         <div key={category} style={{ marginBottom: "2.25rem" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "0.85rem" }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.6rem",
+              marginBottom: "0.85rem",
+            }}
+          >
             <span aria-hidden style={{ fontSize: "1.2rem" }}>
               {categoryEmoji[category] ?? "•"}
             </span>
@@ -154,9 +168,19 @@ export function MenuClient({ items }: { items: MenuItem[] }) {
             >
               {category}
             </h2>
-            <span style={{ fontSize: "0.8rem", color: "var(--muted)" }}>{list.length} items</span>
+            <span style={{ fontSize: "0.8rem", color: "var(--muted)" }}>
+              {list.length} items
+            </span>
           </div>
-          <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "0.6rem" }}>
+          <ul
+            style={{
+              listStyle: "none",
+              padding: 0,
+              margin: 0,
+              display: "grid",
+              gap: "0.6rem",
+            }}
+          >
             {list.map((item) => {
               const qty = cart[item.id] ?? 0;
               return (
@@ -169,25 +193,52 @@ export function MenuClient({ items }: { items: MenuItem[] }) {
                     alignItems: "center",
                     gap: "1rem",
                     padding: "1rem 1.1rem",
-                    background: item.available ? "var(--card)" : "var(--card-alt)",
+                    background: item.available
+                      ? "var(--card)"
+                      : "var(--card-alt)",
                     opacity: item.available ? 1 : 0.7,
                   }}
                 >
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ fontWeight: 600, fontSize: "1rem" }}>{item.name}</div>
+                    <div style={{ fontWeight: 600, fontSize: "1rem" }}>
+                      {item.name}
+                    </div>
                     {item.description && (
-                      <div style={{ fontSize: "0.85rem", color: "var(--muted)", marginTop: 3, lineHeight: 1.4 }}>
+                      <div
+                        style={{
+                          fontSize: "0.85rem",
+                          color: "var(--muted)",
+                          marginTop: 3,
+                          lineHeight: 1.4,
+                        }}
+                      >
                         {item.description}
                       </div>
                     )}
                     {!item.available && (
-                      <span className="badge badge-soldout" style={{ marginTop: 6 }}>
+                      <span
+                        className="badge badge-soldout"
+                        style={{ marginTop: 6 }}
+                      >
                         Sold out
                       </span>
                     )}
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", flexShrink: 0 }}>
-                    <span style={{ fontVariantNumeric: "tabular-nums", fontWeight: 600, fontSize: "0.95rem" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "0.85rem",
+                      flexShrink: 0,
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontVariantNumeric: "tabular-nums",
+                        fontWeight: 600,
+                        fontSize: "0.95rem",
+                      }}
+                    >
                       {formatPrice(item.priceCents)}
                     </span>
                     {item.available && qty === 0 && (
@@ -224,7 +275,14 @@ export function MenuClient({ items }: { items: MenuItem[] }) {
                         >
                           −
                         </button>
-                        <span style={{ minWidth: 18, textAlign: "center", fontWeight: 600, fontSize: "0.9rem" }}>
+                        <span
+                          style={{
+                            minWidth: 18,
+                            textAlign: "center",
+                            fontWeight: 600,
+                            fontSize: "0.9rem",
+                          }}
+                        >
                           {qty}
                         </span>
                         <button
@@ -261,7 +319,9 @@ export function MenuClient({ items }: { items: MenuItem[] }) {
             marginTop: "1.5rem",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}>
+          <div
+            style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}
+          >
             <span
               aria-hidden
               style={{
@@ -279,15 +339,32 @@ export function MenuClient({ items }: { items: MenuItem[] }) {
               {totalCount}
             </span>
             <div style={{ fontSize: "0.95rem" }}>
-              <div style={{ fontSize: "0.75rem", opacity: 0.7, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+              <div
+                style={{
+                  fontSize: "0.75rem",
+                  opacity: 0.7,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.05em",
+                }}
+              >
                 Your order
               </div>
-              <strong style={{ fontVariantNumeric: "tabular-nums", fontSize: "1.05rem" }}>
+              <strong
+                style={{
+                  fontVariantNumeric: "tabular-nums",
+                  fontSize: "1.05rem",
+                }}
+              >
                 {formatPrice(totalCents)}
               </strong>
             </div>
           </div>
-          <button type="button" onClick={placeOrder} disabled={submitting} className="btn btn-light">
+          <button
+            type="button"
+            onClick={placeOrder}
+            disabled={submitting}
+            className="btn btn-light"
+          >
             {submitting ? "Placing…" : "Place order →"}
           </button>
         </div>

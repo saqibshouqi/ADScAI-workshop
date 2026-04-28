@@ -81,7 +81,11 @@ textarea {
   font-weight: 600;
   font-size: 0.9rem;
   border: 1px solid transparent;
-  transition: background 120ms ease, border-color 120ms ease, transform 80ms ease, box-shadow 120ms ease;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    transform 80ms ease,
+    box-shadow 120ms ease;
 }
 .btn:active:not(:disabled) {
   transform: translateY(1px);
@@ -128,7 +132,10 @@ textarea {
 }
 
 .menu-item {
-  transition: border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 120ms ease;
 }
 .menu-item:hover {
   border-color: var(--border-strong);
@@ -143,7 +150,9 @@ textarea {
   border-radius: var(--radius-sm);
   background: white;
   font-size: 0.95rem;
-  transition: border-color 120ms ease, box-shadow 120ms ease;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
 }
 .input:focus {
   outline: none;
@@ -159,7 +168,9 @@ textarea {
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--muted);
-  transition: background 120ms ease, color 120ms ease;
+  transition:
+    background 120ms ease,
+    color 120ms ease;
 }
 .nav-link:hover {
   background: var(--card-alt);
@@ -182,7 +193,9 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 120ms ease, border-color 120ms ease;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease;
 }
 .qty-btn:hover {
   background: var(--card-alt);
@@ -200,11 +213,26 @@ textarea {
   text-transform: uppercase;
 }
 
-.badge-pending { background: var(--warning-soft); color: var(--warning); }
-.badge-ready { background: var(--success-soft); color: var(--success); }
-.badge-collected { background: #f1f5f9; color: #334155; }
-.badge-cancelled { background: var(--danger-soft); color: var(--danger); }
-.badge-soldout { background: var(--danger-soft); color: var(--danger); }
+.badge-pending {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.badge-ready {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.badge-collected {
+  background: #f1f5f9;
+  color: #334155;
+}
+.badge-cancelled {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.badge-soldout {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
 
 @media (max-width: 640px) {
   .header-inner {

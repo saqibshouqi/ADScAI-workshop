@@ -43,7 +43,9 @@ export default function LoginPage() {
   }
 
   return (
-    <div style={{ display: "flex", justifyContent: "center", paddingTop: "2rem" }}>
+    <div
+      style={{ display: "flex", justifyContent: "center", paddingTop: "2rem" }}
+    >
       <section
         className="card"
         style={{
@@ -67,7 +69,14 @@ export default function LoginPage() {
         <form onSubmit={onSubmit}>
           {mode === "signup" && (
             <label style={{ display: "block", marginBottom: "0.85rem" }}>
-              <span style={{ display: "block", fontSize: "0.85rem", fontWeight: 500, marginBottom: 4 }}>
+              <span
+                style={{
+                  display: "block",
+                  fontSize: "0.85rem",
+                  fontWeight: 500,
+                  marginBottom: 4,
+                }}
+              >
                 Name
               </span>
               <input
@@ -80,7 +89,14 @@ export default function LoginPage() {
             </label>
           )}
           <label style={{ display: "block", marginBottom: "0.85rem" }}>
-            <span style={{ display: "block", fontSize: "0.85rem", fontWeight: 500, marginBottom: 4 }}>
+            <span
+              style={{
+                display: "block",
+                fontSize: "0.85rem",
+                fontWeight: 500,
+                marginBottom: 4,
+              }}
+            >
               Email
             </span>
             <input
@@ -93,7 +109,14 @@ export default function LoginPage() {
             />
           </label>
           <label style={{ display: "block", marginBottom: "1rem" }}>
-            <span style={{ display: "block", fontSize: "0.85rem", fontWeight: 500, marginBottom: 4 }}>
+            <span
+              style={{
+                display: "block",
+                fontSize: "0.85rem",
+                fontWeight: 500,
+                marginBottom: 4,
+              }}
+            >
               Password
             </span>
             <input
@@ -103,7 +126,9 @@ export default function LoginPage() {
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              autoComplete={mode === "signin" ? "current-password" : "new-password"}
+              autoComplete={
+                mode === "signin" ? "current-password" : "new-password"
+              }
             />
           </label>
           {error && (
@@ -121,19 +146,38 @@ export default function LoginPage() {
               {error}
             </div>
           )}
-          <button type="submit" disabled={busy} className="btn btn-primary" style={{ width: "100%" }}>
+          <button
+            type="submit"
+            disabled={busy}
+            className="btn btn-primary"
+            style={{ width: "100%" }}
+          >
             {busy ? "…" : mode === "signin" ? "Sign in" : "Create account"}
           </button>
         </form>
 
-        <p style={{ fontSize: "0.85rem", marginTop: "1.25rem", marginBottom: 0, textAlign: "center", color: "var(--muted)" }}>
+        <p
+          style={{
+            fontSize: "0.85rem",
+            marginTop: "1.25rem",
+            marginBottom: 0,
+            textAlign: "center",
+            color: "var(--muted)",
+          }}
+        >
           {mode === "signin" ? (
             <>
               New here?{" "}
               <button
                 type="button"
                 onClick={() => setMode("signup")}
-                style={{ background: "none", border: "none", color: "var(--brand)", padding: 0, fontWeight: 600 }}
+                style={{
+                  background: "none",
+                  border: "none",
+                  color: "var(--brand)",
+                  padding: 0,
+                  fontWeight: 600,
+                }}
               >
                 Create an account
               </button>
@@ -144,7 +188,13 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => setMode("signin")}
-                style={{ background: "none", border: "none", color: "var(--brand)", padding: 0, fontWeight: 600 }}
+                style={{
+                  background: "none",
+                  border: "none",
+                  color: "var(--brand)",
+                  padding: 0,
+                  fontWeight: 600,
+                }}
               >
                 Sign in
               </button>
