@@ -3,17 +3,32 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/auth/client";
-
-type MenuItem = {
-  id: string;
-  name: string;
-  description: string | null;
-  priceCents: number;
-  category: string;
-  available: boolean;
-};
+import type { MenuItem, DietaryTag, Allergen } from "@/types";
 
 type Cart = Record<string, number>;
+
+const ALL_DIETARY_TAGS: { value: DietaryTag; label: string }[] = [
+  { value: "veg", label: "Veg" },
+  { value: "vegan", label: "Vegan" },
+  { value: "halal", label: "Halal" },
+];
+
+const ALL_ALLERGENS: { value: Allergen; label: string }[] = [
+  { value: "peanuts", label: "Peanuts" },
+  { value: "gluten", label: "Gluten" },
+  { value: "dairy", label: "Dairy" },
+  { value: "eggs", label: "Eggs" },
+  { value: "soy", label: "Soy" },
+];
+
+const DIETARY_BADGE_STYLE: Record<
+  DietaryTag,
+  { background: string; color: string }
+> = {
+  veg: { background: "#d1fae5", color: "#065f46" },
+  vegan: { background: "#dcfce7", color: "#14532d" },
+  halal: { background: "#dbeafe", color: "#1e40af" },
+};
 
 function formatPrice(cents: number) {
   return `$${(cents / 100).toFixed(2)}`;
@@ -34,12 +49,55 @@ export function MenuClient({ items }: { items: MenuItem[] }) {
   const [error, setError] = useState<string | null>(null);
   const [successId, setSuccessId] = useState<string | null>(null);
 
+  const [filterDietary, setFilterDietary] = useState<Set<DietaryTag>>(
+    new Set(),
+  );
+  const [filterExcludeAllergens, setFilterExcludeAllergens] = useState<
+    Set<Allergen>
+  >(new Set());
+
+  function toggleDietary(tag: DietaryTag) {
+    setFilterDietary((prev) => {
+      const next = new Set(prev);
+      next.has(tag) ? next.delete(tag) : next.add(tag);
+      return next;
+    });
+  }
+
+  function toggleAllergen(allergen: Allergen) {
+    setFilterExcludeAllergens((prev) => {
+      const next = new Set(prev);
+      next.has(allergen) ? next.delete(allergen) : next.add(allergen);
+      return next;
+    });
+  }
+
+  const filteredItems = useMemo(() => {
+    return items.filter((item) => {
+      if (filterDietary.size > 0) {
+        if (
+          ![...filterDietary].every((tag) => item.dietaryTags.includes(tag))
+        ) {
+          return false;
+        }
+      }
+      if (filterExcludeAllergens.size > 0) {
+        if (
+          [...filterExcludeAllergens].some((a) => item.allergens.includes(a))
+        ) {
+          return false;
+        }
+      }
+      return true;
+    });
+  }, [items, filterDietary, filterExcludeAllergens]);
+
   const byCategory = useMemo(() => {
-    return items.reduce<Record<string, MenuItem[]>>((acc, item) => {
+    return filteredItems.reduce<Record<string, MenuItem[]>>((acc, item) => {
       (acc[item.category] ??= []).push(item);
       return acc;
     }, {});
-  }, [items]);
+  }, [filteredItems]);
 
   const totalCents = useMemo(() => {
     return items.reduce(
@@ -90,6 +148,7 @@ export function MenuClient({ items }: { items: MenuItem[] }) {
   }
 
   const loggedIn = !!session?.user;
+  const hasFilters = filterDietary.size > 0 || filterExcludeAllergens.size > 0;
 
   return (
     <section>
@@ -98,6 +157,112 @@ export function MenuClient({ items }: { items: MenuItem[] }) {
         <p style={{ color: "var(--muted)", margin: 0, fontSize: "1rem" }}>
           Pre-order now — pick it up hot and skip the line.
         </p>
+      </div>
+
+      {/* Filter bar */}
+      <div
+        style={{
+          background: "var(--card)",
+          border: "1px solid var(--border)",
+          borderRadius: "var(--radius)",
+          padding: "1rem 1.1rem",
+          marginBottom: "1.5rem",
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "1.25rem",
+        }}
+      >
+        <div>
+          <div
+            style={{
+              fontSize: "0.75rem",
+              fontWeight: 700,
+              textTransform: "uppercase",
+              letterSpacing: "0.05em",
+              color: "var(--muted)",
+              marginBottom: "0.5rem",
+            }}
+          >
+            Dietary
+          </div>
+          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+            {ALL_DIETARY_TAGS.map(({ value, label }) => (
+              <label
+                key={value}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.35rem",
+                  cursor: "pointer",
+                  fontSize: "0.875rem",
+                  fontWeight: filterDietary.has(value) ? 600 : 400,
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={filterDietary.has(value)}
+                  onChange={() => toggleDietary(value)}
+                  style={{ cursor: "pointer" }}
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <div
+            style={{
+              fontSize: "0.75rem",
+              fontWeight: 700,
+              textTransform: "uppercase",
+              letterSpacing: "0.05em",
+              color: "var(--muted)",
+              marginBottom: "0.5rem",
+            }}
+          >
+            Exclude allergens
+          </div>
+          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+            {ALL_ALLERGENS.map(({ value, label }) => (
+              <label
+                key={value}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.35rem",
+                  cursor: "pointer",
+                  fontSize: "0.875rem",
+                  fontWeight: filterExcludeAllergens.has(value) ? 600 : 400,
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={filterExcludeAllergens.has(value)}
+                  onChange={() => toggleAllergen(value)}
+                  style={{ cursor: "pointer" }}
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+        </div>
+
+        {hasFilters && (
+          <div style={{ display: "flex", alignItems: "flex-end" }}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              style={{ fontSize: "0.8rem", padding: "0.3rem 0.7rem" }}
+              onClick={() => {
+                setFilterDietary(new Set());
+                setFilterExcludeAllergens(new Set());
+              }}
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
       </div>
 
       {successId && (
@@ -142,6 +307,19 @@ export function MenuClient({ items }: { items: MenuItem[] }) {
           }}
         >
           {error}
+        </div>
+      )}
+
+      {Object.keys(byCategory).length === 0 && (
+        <div
+          style={{
+            textAlign: "center",
+            color: "var(--muted)",
+            padding: "3rem 1rem",
+            fontSize: "0.95rem",
+          }}
+        >
+          No items match your filters.
         </div>
       )}
 
@@ -215,6 +393,49 @@ export function MenuClient({ items }: { items: MenuItem[] }) {
                         {item.description}
                       </div>
                     )}
+
+                    {/* Dietary tag badges */}
+                    {item.dietaryTags.length > 0 && (
+                      <div
+                        style={{
+                          display: "flex",
+                          gap: "0.35rem",
+                          flexWrap: "wrap",
+                          marginTop: 6,
+                        }}
+                      >
+                        {item.dietaryTags.map((tag) => (
+                          <span
+                            key={tag}
+                            style={{
+                              fontSize: "0.7rem",
+                              fontWeight: 700,
+                              textTransform: "uppercase",
+                              letterSpacing: "0.04em",
+                              padding: "0.15rem 0.45rem",
+                              borderRadius: 4,
+                              ...DIETARY_BADGE_STYLE[tag],
+                            }}
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Allergen warning */}
+                    {item.allergens.length > 0 && (
+                      <div
+                        style={{
+                          fontSize: "0.75rem",
+                          color: "#b45309",
+                          marginTop: 5,
+                        }}
+                      >
+                        Contains: {item.allergens.join(", ")}
+                      </div>
+                    )}
+
                     {!item.available && (
                       <span
                         className="badge badge-soldout"

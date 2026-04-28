@@ -10,6 +10,8 @@ const MENU_SEED = [
     priceCents: 350,
     category: "main",
     available: true,
+    dietaryTags: JSON.stringify(["halal"]),
+    allergens: JSON.stringify([]),
   },
   {
     name: "Paneer Butter Masala",
@@ -17,6 +19,8 @@ const MENU_SEED = [
     priceCents: 320,
     category: "main",
     available: true,
+    dietaryTags: JSON.stringify(["veg"]),
+    allergens: JSON.stringify(["dairy"]),
   },
   {
     name: "Veg Thali",
@@ -24,6 +28,8 @@ const MENU_SEED = [
     priceCents: 280,
     category: "main",
     available: true,
+    dietaryTags: JSON.stringify(["veg"]),
+    allergens: JSON.stringify(["gluten", "dairy"]),
   },
   {
     name: "Fish Curry & Rice",
@@ -31,6 +37,8 @@ const MENU_SEED = [
     priceCents: 360,
     category: "main",
     available: false,
+    dietaryTags: JSON.stringify([]),
+    allergens: JSON.stringify([]),
   },
   {
     name: "Masala Dosa",
@@ -38,6 +46,8 @@ const MENU_SEED = [
     priceCents: 200,
     category: "main",
     available: true,
+    dietaryTags: JSON.stringify(["veg", "vegan"]),
+    allergens: JSON.stringify([]),
   },
   {
     name: "Masala Chai",
@@ -45,6 +55,8 @@ const MENU_SEED = [
     priceCents: 50,
     category: "drink",
     available: true,
+    dietaryTags: JSON.stringify(["veg"]),
+    allergens: JSON.stringify(["dairy"]),
   },
   {
     name: "Filter Coffee",
@@ -52,6 +64,8 @@ const MENU_SEED = [
     priceCents: 60,
     category: "drink",
     available: true,
+    dietaryTags: JSON.stringify(["veg"]),
+    allergens: JSON.stringify(["dairy"]),
   },
   {
     name: "Fresh Lime Soda",
@@ -59,6 +73,8 @@ const MENU_SEED = [
     priceCents: 80,
     category: "drink",
     available: true,
+    dietaryTags: JSON.stringify(["veg", "vegan"]),
+    allergens: JSON.stringify([]),
   },
   {
     name: "Samosa",
@@ -66,6 +82,8 @@ const MENU_SEED = [
     priceCents: 90,
     category: "snack",
     available: true,
+    dietaryTags: JSON.stringify(["veg"]),
+    allergens: JSON.stringify(["gluten", "peanuts"]),
   },
   {
     name: "Banana Chips",
@@ -73,6 +91,8 @@ const MENU_SEED = [
     priceCents: 70,
     category: "snack",
     available: true,
+    dietaryTags: JSON.stringify(["veg", "vegan"]),
+    allergens: JSON.stringify([]),
   },
 ];
 

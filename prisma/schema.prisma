@@ -9,14 +9,16 @@ datasource db {
 }
 
 model MenuItem {
-  id          String   @id @default(cuid())
-  name        String
-  description String?
-  priceCents  Int
-  category    String // e.g. "main", "drink", "snack"
-  available   Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id           String   @id @default(cuid())
+  name         String
+  description  String?
+  priceCents   Int
+  category     String // e.g. "main", "drink", "snack"
+  available    Boolean  @default(true)
+  dietaryTags  String   @default("[]") // JSON array: ["veg", "halal", "vegan"]
+  allergens    String   @default("[]") // JSON array: ["peanuts", "gluten", "dairy", "eggs", "soy"]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   orderItems OrderItem[]
 }
